@@ -1,8 +1,7 @@
 asjson_numeric_fun <- function(x, digits = 5, use_signif = is(digits, "AsIs"), na = c("string", "null", "NA"), auto_unbox = FALSE, collapse = TRUE, keep_vec_names = FALSE, indent = NA_integer_, always_decimal = FALSE, ...) {
   # shiny legacy exception
   if (isTRUE(keep_vec_names) && length(names(x))) {
-    warn_keep_vec_names()
-    return(asJSON(as.list(x), digits = digits, use_signif = use_signif, na = na, auto_unbox = TRUE, collapse = collapse, ...))
+    return(asJSON(as.list(x), digits = digits, use_signif = use_signif, na = na, auto_unbox = TRUE, collapse = collapse, indent = indent, always_decimal = always_decimal, ...))
   }
 
   na <- match.arg(na)
@@ -29,6 +28,8 @@ asjson_numeric_fun <- function(x, digits = 5, use_signif = is(digits, "AsIs"), n
   }
 }
 
-# This is for the bit64 package
 setMethod("asJSON", "numeric", asjson_numeric_fun)
+# The force fallback looks up a method for the exact unclassed type.
+setMethod("asJSON", "integer", asjson_numeric_fun)
+# This is for the bit64 package
 setMethod("asJSON", "integer64", asjson_numeric_fun)

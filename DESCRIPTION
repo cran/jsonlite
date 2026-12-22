@@ -1,5 +1,5 @@
 Package: jsonlite
-Version: 2.0.0
+Version: 2.1.0
 Title: A Simple and Robust JSON Parser and Generator for R
 License: MIT + file LICENSE
 Depends: methods
@@ -12,22 +12,23 @@ URL: https://jeroen.r-universe.dev/jsonlite
         https://arxiv.org/abs/1403.2805
 BugReports: https://github.com/jeroen/jsonlite/issues
 Maintainer: Jeroen Ooms <jeroenooms@gmail.com>
-VignetteBuilder: knitr, R.rsp
+VignetteBuilder: knitr
 Description: A reasonably fast JSON parser and generator, optimized for statistical 
     data and the web. Offers simple, flexible tools for working with JSON in R, and
     is particularly powerful for building pipelines and interacting with a web API. 
-    The implementation is based on the mapping described in the vignette (Ooms, 2014).
-    In addition to converting JSON data from/to R objects, 'jsonlite' contains 
-    functions to stream, validate, and prettify JSON data. The unit tests included 
-    with the package verify that all edge cases are encoded and decoded consistently 
-    for use with dynamic data in systems and applications.
-Suggests: httr, vctrs, testthat, knitr, rmarkdown, R.rsp, sf
+    The implementation is based on the mapping described in the paper (Ooms, 2014) 
+    <doi:10.48550/arXiv.1403.2805>. In addition to converting JSON data from/to R 
+    objects, 'jsonlite' contains functions to stream, validate, and prettify JSON 
+    data. The unit tests included with the package verify that all edge cases are
+    encoded and decoded consistently for use with dynamic data in systems and 
+    applications.
+Suggests: vctrs, testthat, knitr, rmarkdown, sf
 RoxygenNote: 7.3.2
 Encoding: UTF-8
 NeedsCompilation: yes
-Packaged: 2025-03-26 11:36:10 UTC; jeroen
-Author: Jeroen Ooms [aut, cre] (<https://orcid.org/0000-0002-4035-0289>),
+Packaged: 2026-12-21 15:06:43 UTC; jeroen
+Author: Jeroen Ooms [aut, cre] (ORCID: <https://orcid.org/0000-0002-4035-0289>),
   Duncan Temple Lang [ctb],
   Lloyd Hilaiel [cph] (author of bundled libyajl)
 Repository: CRAN
-Date/Publication: 2025-03-27 06:40:02 UTC
+Date/Publication: 2026-12-22 17:20:02 UTC
